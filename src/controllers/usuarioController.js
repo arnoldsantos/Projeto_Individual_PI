@@ -1,5 +1,8 @@
 var usuarioModel = require("../models/usuarioModel");
 
+// autenticar: recebe email e senha no corpo da requisição, valida presença
+// e chama o modelo para verificar as credenciais. Retorna o usuário
+// (id, email, nome) em caso de sucesso ou 4xx/5xx em erro.
 function autenticar(req, res) {
     var email = req.body.emailServer;
     var senha = req.body.senhaServer;
@@ -28,6 +31,8 @@ function autenticar(req, res) {
         });
 }
 
+// cadastrar: recebe nome, email e senha no corpo, valida e chama o modelo
+// para inserir um novo usuário. Trata erro de duplicação de e-mail.
 function cadastrar(req, res) {
     var nome = req.body.nomeServer;
     var email = req.body.emailServer;

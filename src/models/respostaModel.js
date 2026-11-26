@@ -1,5 +1,9 @@
 var database = require("../database/config");
 
+// Modelo de dados para respostas: contém funções que executam queries SQL
+// e retornam Promises (a camada de controller chama essas funções).
+
+// cadastrar: insere uma nova resposta na tabela.
 function cadastrar(resposta) {
     var instrucaoSql = `
         INSERT INTO resposta (
@@ -18,7 +22,7 @@ function cadastrar(resposta) {
     return database.executar(instrucaoSql, params);
 }
 
-// devolve a lista no formato que o dashboard.js espera
+// listar: devolve as respostas (usado se precisarmos listar tudo no futuro).
 function listar() {
     var instrucao = `
         SELECT
@@ -33,6 +37,8 @@ function listar() {
     return database.executar(instrucao);
 }
 
+// obterAgregadosArtistas: retorna os artistas com contagem de respostas,
+// média de impacto e horas médias (limitável).
 function obterAgregadosArtistas(limit) {
     var instrucao = `
         SELECT artista, COUNT(*) AS respostas,
@@ -46,6 +52,7 @@ function obterAgregadosArtistas(limit) {
     return database.executar(instrucao, [Number(limit) || 5]);
 }
 
+// obterAgregadosAreas: conta quantas respostas cada área recebeu.
 function obterAgregadosAreas() {
     var instrucao = `
         SELECT area, COUNT(*) AS respostas
@@ -56,6 +63,7 @@ function obterAgregadosAreas() {
     return database.executar(instrucao);
 }
 
+// obterKpis: total de respostas, média de impacto (0..100) e média de horas.
 function obterKpis() {
     var instrucao = `
         SELECT
@@ -67,6 +75,7 @@ function obterKpis() {
     return database.executar(instrucao);
 }
 
+// obterDepoimentos: retorna depoimentos não vazios, mais recentes primeiro.
 function obterDepoimentos() {
     var instrucao = `
         SELECT depoimento, artista, area, dtResposta
@@ -78,6 +87,8 @@ function obterDepoimentos() {
     return database.executar(instrucao);
 }
 
+// obterRanking: agrupa por artista e retorna número de menções, horas médias
+// e impacto médio (0..100).
 function obterRanking() {
     var instrucao = `
         SELECT artista,
@@ -91,8 +102,8 @@ function obterRanking() {
     return database.executar(instrucao);
 }
 
-// removed: we use a single impacto field now
-
+// obterHorasImpacto: retorna, por nota de impacto (1..5), a quantidade e a
+// média de horas ouvidas. Usado para montar o gráfico horas x impacto.
 function obterHorasImpacto() {
     var instrucao = `
         SELECT impacto AS nota, COUNT(*) AS quantidade, ROUND(AVG(horas), 1) AS horas_media
@@ -103,6 +114,8 @@ function obterHorasImpacto() {
     return database.executar(instrucao);
 }
 
+// obterArtistasSimples: retorna só o campo artista de todas as respostas
+// (usado para buscas simples / contagens no controller).
 function obterArtistasSimples() {
     var instrucao = `
         SELECT artista FROM resposta;
@@ -110,8 +123,7 @@ function obterArtistasSimples() {
     return database.executar(instrucao);
 }
 
-// comportamento removed
-
+// obterAreasImpacto: retorna as áreas com a média de impacto para cada uma.
 function obterAreasImpacto() {
     var instrucao = `
         SELECT area,

@@ -52,6 +52,9 @@ function formatarData(valor) {
 }
 
 // ---------- início da página ----------
+// iniciarPagina: rotina que roda quando a página carrega.
+// - Atualiza o menu com o usuário (se houver), mostra o formulário correto,
+//   inicia a primeira carga dos dados e agenda recargas periódicas.
 function iniciarPagina() {
     atualizarMenuUsuario();
     atualizarFormulario();
@@ -73,6 +76,10 @@ function mostrarCarregando() {
     mostrarElemento("dados-conteudo", false);
 }
 
+// carregarTudo: dispara todas as requisições à API necessárias para preencher
+// o dashboard (KPIs, ranking, depoimentos, horas x impacto e contagem por "minas").
+// Usa requisicoesPendentes para saber quando todas as respostas chegaram e
+// então atualiza o estado da tela via finalizarRequisicao.
 function carregarTudo() {
     houveErro = false;
     totalRespostas = 0;
@@ -86,6 +93,11 @@ function carregarTudo() {
     carregarMinas();
 }
 
+// finalizarRequisicao: chamado quando cada fetch termina (sucesso ou erro).
+// - recebe deuErro (boolean) e marca houveErro se algum fetch falhar.
+// - decrementa requisicoesPendentes; quando chega a zero decide qual estado
+//   da tela mostrar: erro, vazio (sem respostas) ou mostra o conteúdo.
+// - no fim solicita redimensionamento dos gráficos.
 function finalizarRequisicao(deuErro) {
     if (deuErro) {
         houveErro = true;
@@ -174,6 +186,9 @@ function contarDepoimento() {
     contador.textContent = campo.value.length + " / 280";
 }
 
+// mostrarStatusFormulario: atualiza a mensagem de status abaixo do formulário
+// - mensagem: texto a exibir
+// - deuErro: boolean que controla a classe visual (erro ou OK)
 function mostrarStatusFormulario(mensagem, deuErro) {
     var status = q("form-status");
     if (!status) {
@@ -253,7 +268,16 @@ function enviarResposta() {
     });
 }
 
+// enviarResposta: lê os campos do formulário, valida localmente e envia um POST
+// para /respostas/cadastrar com um JSON. Em sucesso limpa o formulário e
+// refaz a carga dos dados; em erro mostra a mensagem retornada (ou genérica).
+
+
 // ---------- KPIs ----------
+// atualizarKpis: atualiza os indicadores numéricos (KPIs) visíveis no topo
+// do dashboard com os valores retornados pela API.
+// - kpis: { total_respostas, avg_impacto, avg_horas }
+// - areas: lista de áreas ordenada (usada para mostrar a área mais citada)
 function atualizarKpis(kpis, areas) {
     if (q("kpi-total")) {
         q("kpi-total").textContent = Number(kpis.total_respostas) || 0;
@@ -275,6 +299,11 @@ function atualizarKpis(kpis, areas) {
 }
 
 // ---------- requisições ----------
+// carregarAgregados: solicita ao endpoint /respostas/agregados os KPIs e
+// agregações (áreas e artistas). Recebe um payload JSON com kpis, artistas e
+// areas, atualiza os indicadores, desenha os gráficos principais e preenche
+// a lista de sugestão de artistas. Em caso de erro marca a requisição como
+// com falha através de finalizarRequisicao.
 function carregarAgregados() {
     fetch("/respostas/agregados").then(function (res) {
         if (!res.ok) {
@@ -300,6 +329,9 @@ function carregarAgregados() {
     });
 }
 
+// carregarRanking: busca a lista de artistas (ranking) no endpoint
+// /respostas/ranking e passa os dados para montarRanking para renderizar
+// a tabela. Em caso de erro notifica finalizarRequisicao.
 function carregarRanking() {
     fetch("/respostas/ranking").then(function (res) {
         if (!res.ok) {
@@ -315,6 +347,8 @@ function carregarRanking() {
     });
 }
 
+// carregarDepoimentos: solicita /respostas/depoimentos e usa montarMural
+// para criar os cartões de depoimento na página. Trata erros igualmente.
 function carregarDepoimentos() {
     fetch("/respostas/depoimentos").then(function (res) {
         if (!res.ok) {
@@ -342,6 +376,9 @@ function carregarAreasImpacto() {
     // endpoint removed
 }
 
+// carregarHorasImpacto: busca os dados que relacionam nota de impacto (1-5)
+// com a média de horas ouvidas por semana em /respostas/horas-impacto e
+// desenha o gráfico correspondente.
 function carregarHorasImpacto() {
     fetch("/respostas/horas-impacto").then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -355,6 +392,9 @@ function carregarHorasImpacto() {
     });
 }
 
+// carregarMinas: pede ao endpoint /respostas/minas um objeto com contagens
+// por artista (as "minas" listadas no índice) e atualiza os rótulos dos
+// cards para mostrar quantas vezes cada artista foi citado.
 function carregarMinas() {
     fetch("/respostas/minas").then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -369,6 +409,8 @@ function carregarMinas() {
 }
 
 // ---------- gráficos ----------
+// desenharAreas: monta/atualiza o gráfico de barras horizontais que mostra
+// a porcentagem de respostas por área. Recebe um array de objetos {area, pct}.
 function desenharAreas(areas) {
     var canvas = q("chart-areas");
     if (!canvas) {
@@ -423,6 +465,8 @@ function desenharAreas(areas) {
     });
 }
 
+// desenharArtistas: monta/atualiza o gráfico que mostra quantas menções cada
+// artista recebeu (resumo visual do ranking). Recebe array de {artista, respostas}.
 function desenharArtistas(artistas) {
     var canvas = q("chart-artists");
     if (!canvas) {
@@ -480,6 +524,9 @@ function desenharImpactos(dados) {
     // removed: replaced by horas x impacto chart
 }
 
+// desenharHorasImpacto: desenha/atualiza um gráfico que relaciona a nota de
+// impacto (1..5) com a média de horas ouvidas. Espera um objeto onde cada
+// chave é a nota e o valor inclui horas_media.
 function desenharHorasImpacto(dados) {
     var canvas = q("chart-horas-impacto");
     if (!canvas) return;
@@ -522,6 +569,9 @@ function desenharHorasImpacto(dados) {
     });
 }
 
+// atualizarMinas: recebe um payload com contagens por artista (payload.minas)
+// e atualiza os cards estáticos da seção "As minas" adicionando um selo com
+// a contagem atual (ou texto dizendo que ainda não foi citada).
 function atualizarMinas(payload) {
     var contagem = payload.minas || {};
     var trilho = document.getElementById("minas-trilho");
@@ -685,6 +735,8 @@ function adicionarCelula(linha, texto) {
     linha.appendChild(celula);
 }
 
+// montarRanking: renderiza a tabela HTML com o ranking de artistas.
+// - linhas: array de objetos { artista, mencoes, horas_medias, impacto_medio }
 function montarRanking(linhas) {
     var corpo = q("ranking-corpo");
     if (!corpo) {
@@ -711,6 +763,8 @@ function montarRanking(linhas) {
     }
 }
 
+// montarMural: cria os cartões de depoimento a partir da lista retornada pela API.
+// Cada item deve ter: depoimento, artista, area e dtResposta.
 function montarMural(lista) {
     var mural = q("mural-lista");
     if (!mural) {
@@ -746,6 +800,8 @@ function montarMural(lista) {
     }
 }
 
+// preencherSugestoesArtistas: atualiza o <datalist> usado no campo de artista
+// com opções sugeridas vindas da API, melhorando a experiência de digitação.
 function preencherSugestoesArtistas(artistas) {
     var lista = q("lista-artistas");
     if (!lista) {

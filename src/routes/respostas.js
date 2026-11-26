@@ -2,6 +2,8 @@ var express = require('express');
 var router = express.Router();
 var respostaController = require('../controllers/respostaController');
 
+// Rotas relacionadas a respostas: CRUD mínimo usado pelo frontend.
+// Cada rota delega a lógica ao controller correspondente.
 router.post('/cadastrar', function (req, res) {
     respostaController.cadastrar(req, res);
 });
@@ -19,12 +21,12 @@ router.get('/ranking', function (req, res) {
 });
 
 router.get('/impactos', function (req, res) {
-    // removed
+    // rota antiga removida
     res.status(404).json({ erro: 'Rota removida' });
 });
 
 router.get('/comportamento', function (req, res) {
-    // removed
+    // rota antiga removida
     res.status(404).json({ erro: 'Rota removida' });
 });
 

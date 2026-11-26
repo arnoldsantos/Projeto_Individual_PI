@@ -3,7 +3,8 @@ var router = express.Router();
 
 var usuarioController = require("../controllers/usuarioController");
 
-//Recebendo os dados do html e direcionando para a função cadastrar de usuarioController.js
+// Rotas de usuário: cadastro e autenticação. O controller valida e chama o
+// modelo para executar as operações no banco.
 router.post("/cadastrar", function (req, res) {
     usuarioController.cadastrar(req, res);
 })

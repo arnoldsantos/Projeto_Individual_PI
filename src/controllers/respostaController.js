@@ -1,5 +1,8 @@
 var respostaModel = require("../models/respostaModel");
 
+// Funções utilitárias simples para sanitizar/validar campos vindos do corpo
+// da requisição antes de enviarmos ao modelo / banco.
+// texto: garante que o valor seja string e remove espaços nas extremidades.
 function texto(valor) {
     if (typeof valor !== "string") {
         return "";
@@ -7,6 +10,8 @@ function texto(valor) {
     return valor.trim();
 }
 
+// inteiro: tenta converter para Number e só aceita inteiros. Retorna null
+// quando o valor não representa um inteiro válido.
 function inteiro(valor) {
     var numero = Number(valor);
     if (!Number.isInteger(numero)) {
@@ -15,6 +20,8 @@ function inteiro(valor) {
     return numero;
 }
 
+// simOuNao: normaliza valores que representam verdadeiro (sim/1) para 1
+// e qualquer outro para 0. Uso interno quando tivermos campos booleanos.
 function simOuNao(valor) {
     if (valor === true || valor === 1 || valor === "1" || valor === "sim") {
         return 1;
@@ -22,6 +29,10 @@ function simOuNao(valor) {
     return 0;
 }
 
+// cadastrar: valida os campos da requisição e persiste uma nova resposta.
+// - Espera um JSON no corpo com fk_usuario, area, area_outra (opcional), artista,
+//   impacto (1..5), horas_ouvidas e depoimento (opcional).
+// - Retorna 201 em sucesso ou códigos 4xx/5xx em erro com mensagem explicativa.
 function cadastrar(req, res) {
     var body = req.body || {};
 
@@ -139,12 +150,13 @@ function ranking(req, res) {
 }
 
 function impactos(req, res) {
-    // endpoint removed in the new schema
+    // rota removida na nova versão do esquema. Direcionamos o usuário para
+    // endpoints que substituem a funcionalidade anterior.
     res.status(404).json({ erro: "Rota removida: use /respostas/horas-impacto e /respostas/minas." });
 }
 
 function comportamento(req, res) {
-    // comportamento endpoint removed
+    // rota removida
     res.status(404).json({ erro: "Rota removida." });
 }
 
@@ -159,7 +171,7 @@ function areasImpacto(req, res) {
 
 function horasImpacto(req, res) {
     respostaModel.obterHorasImpacto().then(function (resultado) {
-        // ensure notes 1..5 present
+        // garante que as notas 1..5 existam no mapa (mesmo que não haja respostas)
         var mapa = {
             1: { quantidade: 0, horas_media: 0 },
             2: { quantidade: 0, horas_media: 0 },
@@ -182,7 +194,8 @@ function horasImpacto(req, res) {
 }
 
 function minas(req, res) {
-    // the list of minas is rendered in the frontend; we count occurrences in artista
+    // A lista fixa de 'minas' é renderizada no frontend; aqui contamos quantas
+    // vezes cada nome aparece no campo artista para mostrar um selo nos cards.
     var minasLista = ["Duquesa", "Ebony", "Slipmami", "Tasha", "Tracie", "Tasha & Tracie", "Julia Costa", "Nanda Tsunami"];
     respostaModel.obterArtistasSimples().then(function (linhas) {
         var contagem = {};
@@ -193,7 +206,7 @@ function minas(req, res) {
         for (var j = 0; j < linhas.length; j++) {
             var artista = (linhas[j].artista || "").toLowerCase();
             var encontrou = false;
-            // check each mine name presence
+            // verifica se o nome da "mina" aparece no texto do artista
             for (var k = 0; k < minasLista.length; k++) {
                 var nome = minasLista[k].toLowerCase();
                 if (artista.indexOf(nome) !== -1) {
