@@ -390,11 +390,17 @@ img { max-width: 100%; display: block; }
   background: var(--bg-card);
   border: 2px solid var(--linha);
 }
+<<<<<<< Desenvolvimento
 .painel-largo { flex: 1 1 48%; }
 
 /* Make chart canvases more compact while keeping responsiveness. The !important
    forces a visual max height without touching chart.js sizing logic. */
 .paineis canvas { width: 100% !important; height: 180px !important; max-height: 220px; }
+=======
+/* Sem altura fixa nos gráficos: o Chart.js calcula a altura pela largura do painel,
+   assim as barras e o texto não ficam esticados. */
+.paineis canvas { max-width: 100%; }
+>>>>>>> local
 .painel-titulo { margin: 0 0 18px; font-size: 32px; line-height: 1.1; font-weight: 400; }
 
 /* blocos de ranking e mural */
@@ -602,6 +608,7 @@ textarea.campo-entrada { resize: vertical; }
   .rodape-ods-lista {
     grid-template-columns: repeat(2, 1fr); /* 2 por linha no tablet */
   }
+<<<<<<< Desenvolvimento
 }
 
 @media (max-width: 500px) {
@@ -745,3 +752,6 @@ textarea.campo-entrada { resize: vertical; }
 .mina-nome a:hover { color: var(--acento); }
 .mina-saiba { display: inline-block; margin: 0 12px 8px 0; font-weight: 700; color: var(--texto); }
 .mina-saiba:hover { color: var(--acento); }
+=======
+}
+>>>>>>> local
