@@ -184,88 +184,7 @@ img { max-width: 100%; display: block; }
 /* camadas que cobrem a seção inteira */
 .hero-fundo,
 .hero-cobertura,
-.hero-grao,
-.fundo-pontos { position: absolute; inset: 0; }
-
-/* Letreiro gótico gigante, em vermelho escuro, atrás de tudo */
-.fundo-gotico {
-  position: absolute;
-  right: -4vw;
-  top: 70px;
-  font-family: var(--f-titulo);
-  font-size: clamp(150px, 27vw, 430px);
-  line-height: .85;
-  color: #8d0d15;
-  opacity: .7;
-  white-space: nowrap;
-  transform: rotate(-4deg);
-}
-/* Letreiro de pincel inclinado, vermelho vivo (Sabotage) */
-.fundo-pincel {
-  position: absolute;
-  right: -2vw;
-  bottom: 70px;
-  font-family: var(--f-pincel);
-  font-size: clamp(90px, 17vw, 270px);
-  line-height: 1;
-  color: var(--acento);
-  opacity: .9;
-  white-space: nowrap;
-  transform: rotate(-8deg) skewX(-8deg);
-}
-/* Pontilhado de xerox que some para a esquerda */
-.fundo-pontos {
-  background-image: radial-gradient(circle, rgba(194,18,28,.65) 2px, transparent 2.6px);
-  background-size: 13px 13px;
-  -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 62%);
-          mask-image: linear-gradient(270deg, #000 0%, transparent 62%);
-}
-/* Faixa de papel colada na base da seção */
-.fundo-faixa {
-  position: absolute;
-  left: -2%;
-  right: -2%;
-  bottom: 0;
-  padding: 8px 0;
-  background: var(--papel);
-  color: var(--tinta);
-  font-family: var(--f-numero);
-  font-size: 18px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  transform: rotate(-.6deg);
-}
-/* Etiqueta com código de barras (colagem) */
-.fundo-ficha {
-  position: absolute;
-  right: 8vw;
-  top: 46%;
-  display: block;
-  width: 240px;
-  padding: 12px 14px 10px;
-  background: var(--papel);
-  color: var(--tinta);
-  box-shadow: 7px 7px 0 #000;
-  transform: rotate(5deg);
-}
-.fundo-ficha-titulo {
-  display: block;
-  font-family: var(--f-numero);
-  font-weight: 400;
-  font-size: 22px;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  line-height: 1.1;
-}
-.fundo-codigo {
-  display: block;
-  height: 52px;
-  margin: 8px 0 6px;
-  background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 4px, #111 4px 5px, transparent 5px 8px, #111 8px 11px, transparent 11px 13px, #111 13px 14px, transparent 14px 17px);
-}
-.fundo-ficha-nota { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.hero-grao { position: absolute; inset: 0; }
 
 /* Escurece a esquerda para o título ficar legível */
 .hero-cobertura { background: linear-gradient(90deg, rgba(6,4,4,.95) 0%, rgba(6,4,4,.78) 45%, rgba(6,4,4,.2) 100%); }
@@ -293,7 +212,7 @@ img { max-width: 100%; display: block; }
   /* bordas "rasgadas" de papel */
   clip-path: polygon(0 8%, 4% 0, 12% 6%, 22% 0, 35% 7%, 50% 0, 64% 6%, 80% 0, 92% 7%, 100% 0, 100% 92%, 94% 100%, 80% 93%, 66% 100%, 50% 94%, 36% 100%, 20% 93%, 8% 100%, 0 92%);
 }
-.hero-logo { width: clamp(150px, 20vw, 250px); margin: 0 0 14px; filter: drop-shadow(4px 4px 0 var(--acento)); }
+.hero-logo { width: clamp(150px, 20vw, 250px); margin: 0 0 14px;  }
 .hero-titulo {
   margin: 0 0 26px;
   max-width: 900px;
@@ -311,32 +230,7 @@ img { max-width: 100%; display: block; }
   text-shadow: none;
 }
 .hero-texto { margin: 0 0 34px; max-width: 560px; font-size: 19px; color: var(--texto); text-shadow: 0 1px 8px #000; }
-.hero-carimbo {
-  position: absolute;
-  right: -40px;
-  bottom: 54px;
-  z-index: 2;
-  margin: 0;
-  padding: 8px 40px;
-  background: var(--acento);
-  color: var(--acento-texto);
-  font-family: var(--f-titulo);
-  font-size: 24px;
-  transform: rotate(-6deg);
-  white-space: nowrap;
-}
 
-/* Faixa rolante */
-.faixa { padding: 28px 0; overflow: hidden; background: var(--bg); }
-.faixa-texto {
-  padding: 10px 0;
-  background: var(--acento);
-  color: var(--acento-texto);
-  font-size: 32px;
-  white-space: nowrap;
-  overflow: hidden;
-  transform: rotate(-1.2deg) scale(1.03);
-}
 
 /* ---------- 6. SEÇÕES DO SITE ---------- */
 .texto-grande { margin: 0 0 20px; font-size: 20px; }
@@ -815,12 +709,7 @@ textarea.campo-entrada { resize: vertical; }
 /* A maior parte da adaptação já acontece sozinha com flex-wrap.
    Aqui só entram os ajustes que o flexbox não resolve. */
 
-/* tablet */
-@media (max-width: 960px) {
-  .fundo-ficha { display: none; }
-  .fundo-gotico { top: 90px; }
-  .ods-card { flex-basis: 45%; }   /* ODS: 2 por linha */
-}
+
 
 /* celular */
 @media (max-width: 600px) {
@@ -835,8 +724,6 @@ textarea.campo-entrada { resize: vertical; }
   .menu-link { min-height: 38px; padding: 0 8px; font-size: 12px; }
   .menu-link-destaque { padding: 0 10px; }
   .hero-conteudo { padding: 215px 20px 110px; }
-  .hero-carimbo { font-size: 18px; bottom: 44px; }
-  .fundo-pincel { bottom: 90px; }
 
   /* minas */
   .minas-dica { font-size: 12px; letter-spacing: .12em; }
@@ -862,11 +749,46 @@ textarea.campo-entrada { resize: vertical; }
   .ods-card { flex-basis: 100%; }
 }
 
-/* animação só para quem não pediu "menos movimento" no sistema */
-@media (prefers-reduced-motion: no-preference) {
-  .faixa-texto { animation: respirar 6s ease-in-out infinite alternate; }
-  @keyframes respirar {
-    from { transform: rotate(-1.2deg) scale(1.03); }
-    to   { transform: rotate(-.6deg) scale(1.03); }
+/* a camada do fundo some suavemente para a esquerda,
+   onde fica o título (o .hero-cobertura já escurece essa parte) */
+.hero .hero-fundo {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 30%, #000 70%);
+          mask-image: linear-gradient(to right, transparent 30%, #000 70%);
+}
+
+/* a foto, alinhada à direita, com o mesmo filtro das fotos das minas.
+   brightness escurece: o amarelo vira cinza claro no preto e branco */
+.hero .hero-fundo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("img/fundo-amarelo2.png") right center / auto 100% no-repeat;
+  filter: grayscale(1) contrast(1.15) brightness(.8);
+}
+
+/* tom vermelho do site por cima. Para ficar só preto e branco, apague
+   este bloco ou troque opacity para 0 */
+.hero .hero-fundo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--acento);
+  mix-blend-mode: multiply;
+  opacity: .35;
+}
+
+/* celular (600px, o mesmo ponto de quebra do resto do site):
+   a foto vira fundo da tela inteira, mais apagada, para o texto aparecer */
+@media (max-width: 600px) {
+  .hero .hero-fundo {
+    -webkit-mask-image: none;
+            mask-image: none;
+    opacity: .4;
+  }
+
+  .hero .hero-fundo::before {
+    background-size: cover;
+    background-position: 70% center;
   }
 }
