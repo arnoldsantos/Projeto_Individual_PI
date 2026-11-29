@@ -1,189 +1,236 @@
-# Plano de alterações — Dashboard "Rap é Compromisso" (versão 2)
+# Rap é Compromisso
 
-Status: **nada foi alterado no projeto ainda.** Este arquivo lista tudo que será feito, na ordem de execução.
-Legenda: `[ ]` a fazer · **(decidir)** depende da sua resposta.
+> Como o rap impacta a vida das pessoas — uma pesquisa que vira dados.
 
-Esta versão incorpora as decisões de 19/11/2026 e substitui o plano anterior no que for diferente. Os erros técnicos já corrigidos por você (apóstrofo, injeção de SQL, validações, `fk_usuario`, etc.) não entram aqui de novo.
+**Rap é Compromisso** é uma aplicação web de pesquisa e visualização de dados que coleta como o rap transforma a vida de quem ouve e transforma as respostas em um dashboard. O projeto nasceu como trabalho individual do 1º semestre de Ciência da Computação na **SPTech (São Paulo Tech School)**.
+
+Cada participante se cadastra, escolhe a área da vida mais impactada pelo rap, indica o artista que mais o marcou, dá uma nota de impacto (1 a 5), informa uma estimativa de horas semanais e deixa um depoimento. A partir dessas respostas, a aplicação gera KPIs, gráficos, ranking de artistas e um mural de depoimentos.
 
 ---
 
-## Decisões já tomadas
+## Sumário
 
-| Assunto | Decisão |
+- [Sobre o projeto](#sobre-o-projeto)
+- [Funcionalidades](#funcionalidades)
+- [Tecnologias](#tecnologias)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Pré-requisitos](#pré-requisitos)
+- [Como rodar localmente](#como-rodar-localmente)
+- [Variáveis de ambiente](#variáveis-de-ambiente)
+- [Banco de dados](#banco-de-dados)
+- [Rotas da API](#rotas-da-api)
+- [Scripts](#scripts)
+- [Objetivos de Desenvolvimento Sustentável](#objetivos-de-desenvolvimento-sustentável)
+- [Autor](#autor)
+- [Licença](#licença)
+
+---
+
+## Sobre o projeto
+
+Para muita gente o rap é mais que trilha sonora: é escola, espelho e voz. A premissa do projeto é simples — o rap molda como as pessoas pensam, estudam, se expressam e se enxergam. Aqui essa ideia vira pergunta, formulário e dado.
+
+O site também apresenta a seção **"As minas do rap"**, destacando artistas mulheres do rap nacional (Duquesa, Ebony, Slipmami, Tasha & Tracie, Ajuliacosta e NandaTsunami) e o impacto delas na cena e na vida do público.
+
+## Funcionalidades
+
+- Cadastro e login de usuários com validações no front-end e no back-end.
+- Formulário de pesquisa vinculado ao usuário logado:
+  - área da vida mais impactada (com opção **Outra**);
+  - artista que mais marcou;
+  - nota de impacto de 1 a 5;
+  - estimativa de horas ouvidas por semana (0 a 168);
+  - depoimento de até 280 caracteres.
+- Dashboard com atualização automática:
+  - KPIs (total de respostas, impacto médio, horas médias e área mais impactada);
+  - gráfico de áreas mais impactadas;
+  - gráfico de horas × impacto;
+  - ranking de artistas;
+  - mural de depoimentos (sem expor nome nem e-mail).
+- Selo "citada X vezes" nos cards das minas, calculado a partir das respostas.
+- Estados de carregando, erro e "ainda sem respostas".
+
+## Tecnologias
+
+**Front-end:** HTML5, CSS3, JavaScript (vanilla) e [Chart.js](https://www.chartjs.org/)
+**Back-end:** Node.js, Express, `mysql2`, `dotenv`, `cors`
+**Banco de dados:** MySQL
+**Ambiente:** VM Linux
+**Desenvolvimento:** Nodemon
+
+## Estrutura do projeto
+
+```
+web-data-viz/
+├── app.js                  # Entrada da aplicação (Express, middlewares, rotas)
+├── package.json
+├── public/                 # Arquivos estáticos servidos pelo Express
+│   ├── index.html          # Página principal (site + formulário + dashboard)
+│   ├── cadastro.html
+│   ├── login.html
+│   ├── minas.html          # Perfis das artistas
+│   ├── style.css
+│   ├── css/estilo.css
+│   ├── img/                # Logos e fotos das artistas
+│   └── js/
+│       ├── sessao.js       # Sessão, menu e validações compartilhadas
+│       └── dashboard.js    # Requisições à API e gráficos
+├── scripts/
+│   ├── setup_db.js         # Cria as tabelas do banco
+│   └── test_api.js         # Teste rápido de cadastro/autenticação
+└── src/
+    ├── routes/             # Definição das rotas
+    ├── controllers/        # Validação e regras de negócio
+    ├── models/             # Consultas SQL
+    └── database/config.js  # Conexão com o MySQL
+```
+
+A aplicação segue o padrão **`routes → controller → model`**: as rotas delegam para os controllers, que validam os dados e chamam os models responsáveis pelas queries.
+
+## Pré-requisitos
+
+- [Node.js](https://nodejs.org/) 18 ou superior
+- [MySQL](https://www.mysql.com/) 8 ou superior
+- Git
+
+## Como rodar localmente
+
+### 1. Clone o repositório
+
+```bash
+git clone https://github.com/arnoldsantos/Projeto_Individual_PI.git
+cd Projeto_Individual_PI
+```
+
+### 2. Instale as dependências
+
+```bash
+npm install
+```
+
+### 3. Configure as variáveis de ambiente
+
+Crie um arquivo `.env.dev` na raiz do projeto (use o modelo abaixo) e ajuste os dados de conexão do seu MySQL:
+
+```env
+AMBIENTE_PROCESSO=desenvolvimento
+
+DB_HOST=localhost
+DB_DATABASE=rap_compromisso
+DB_USER=seu_usuario
+DB_PASSWORD="sua_senha"
+DB_PORT=3306
+
+APP_PORT=3333
+APP_HOST=localhost
+```
+
+> O `app.js` usa `.env.dev` no modo de desenvolvimento e `.env` no modo de produção. Os arquivos `.env` e `.env.dev` estão no `.gitignore` e **não devem ser commitados**.
+
+### 4. Crie o banco de dados
+
+Crie o schema no MySQL (ex.: `CREATE DATABASE rap_compromisso;`) e execute o script que cria as tabelas:
+
+```bash
+node scripts/setup_db.js
+```
+
+### 5. Rode a aplicação
+
+```bash
+# produção
+npm start
+
+# desenvolvimento (recarrega automaticamente)
+npm run dev
+```
+
+Acesse **http://localhost:3333**.
+
+## Variáveis de ambiente
+
+| Variável | Descrição |
 |---|---|
-| Notas emocional e prática | Viram **uma nota só** de impacto, ligada à área escolhida |
-| Perguntas "estudo" e "conversou" | **Saem** do formulário (opção A) e as colunas podem ser apagadas |
-| Índice médio de impacto (0 a 100) | **Sai** |
-| Top 10 artistas (gráfico) | **Sai**; fica só o ranking |
-| Radar emocional × prático | **Sai** |
-| Roscas estudo/conversa | **Saem** |
-| Impacto médio por área | **Sai** |
-| Horas × impacto | **Entra**, como barras com a média de horas por nota (1 a 5) |
-| Minas | **Entram nos dados**: selo "citada X vezes" e indicador de % |
-| Horas | Campo mantido como **estimativa de horas por semana** (opção A); limite de 0 a 168 |
-| Respostas atuais no banco | Eram dados de teste: **serão apagadas** |
-| Áreas de impacto | Seção **fica**; a lista será **ampliada** e terá opção "Outra" |
+| `AMBIENTE_PROCESSO` | `desenvolvimento` ou `producao` |
+| `DB_HOST` | Host do MySQL |
+| `DB_DATABASE` | Nome do banco de dados |
+| `DB_USER` | Usuário do banco |
+| `DB_PASSWORD` | Senha do banco (use aspas se tiver caracteres especiais) |
+| `DB_PORT` | Porta do MySQL (padrão `3306`) |
+| `APP_PORT` | Porta do servidor da aplicação |
+| `APP_HOST` | Host do servidor da aplicação |
 
----
+## Banco de dados
 
-## Pergunta nova do formulário
+O projeto utiliza duas tabelas:
 
-> "Na área que você escolheu, quanto o rap mudou a sua vida?"
-> 1 = quase nada · 5 = mudou muito
+**`usuario`**
 
-Começa em "Selecione..." (sem valor padrão), para não gerar dado falso de quem passa sem pensar. O mesmo vale para a área.
-
----
-
-## ETAPA 1 — Banco de dados (você executa no MySQL Workbench)
-
-Disciplina: **Banco de Dados** (alteração de tabela, comandos SQL).
-
-- [ ] Apagar as 6 respostas de teste (`DELETE FROM resposta;`). Sem backup, porque você confirmou que eram dados criados só para teste.
-- [ ] Criar a coluna `impacto` (nota de 1 a 5) em `resposta`.
-- [x] Valores antigos: decidido, a tabela fica vazia e `impacto` já nasce obrigatório (`NOT NULL`).
-- [ ] Apagar as colunas `impacto_emocional`, `impacto_pratico`, `influenciou_estudo` e `conversou_sobre` (autorizado por você).
-- [ ] Trava de valor para `impacto` entre 1 e 5 e para `horas`, se o MySQL for 8.0.16 ou mais novo (`SELECT VERSION();`). As travas antigas das notas emocional/prática caem junto com as colunas.
-- [ ] Conferir com `DESCRIBE resposta;`.
-- [ ] Atualizar `scripts/setup_db.js` para a nova estrutura.
-
-Tabela `resposta` depois da mudança: `idResposta`, `fk_usuario`, `area`, `artista`, `impacto`, `horas`, `depoimento`, `dtResposta`.
-
-Eu escrevo os comandos SQL quando você aprovar este plano, e você roda no Workbench.
-
----
-
-## ETAPA 2 — Backend (Node)
-
-Mesmo padrão `routes → controller → model`.
-
-- [ ] `respostaModel.js` e `respostaController.js`: o cadastro de resposta passa a receber `impacto` no lugar das quatro colunas antigas; validação de `impacto` de 1 a 5.
-- [ ] **Padronizar o artista ao gravar**: tirar espaços sobrando e uniformizar maiúsculas, para "racionais" e "Racionais" não virarem dois artistas. Como na comparação das minas ("Tasha e Tracie" × "Tasha & Tracie"), isso precisa ser pensado junto.
-- [ ] Rotas que **saem**: `impactos`, `comportamento`, `areas-impacto`.
-- [ ] Rotas que **ficam**: agregados por área, `depoimentos`, `ranking`.
-- [ ] Rotas que **entram**:
-  - [ ] `GET /respostas/horas-impacto`: média de horas e quantidade de pessoas para cada nota de 1 a 5.
-  - [ ] `GET /respostas/minas`: quantas vezes cada mina foi citada e o total de respostas que citam alguma mina.
-- [ ] `scripts/test_api.js` alinhado às rotas novas.
-
----
-
-## ETAPA 3 — Dashboard (`index.html` + `js/dashboard.js`)
-
-Disciplinas: **Algoritmos**, **Matemática** (médias e porcentagens), **Pesquisa e Inovação** (cruzamento de dados).
-
-JavaScript continua no seu nível: `function`, `var` e eventos direto no HTML.
-
-### Nova ordem da seção "Os dados"
-
-| Ordem | Bloco | Situação |
+| Coluna | Tipo | Observação |
 |---|---|---|
-| 1 | KPIs: **pessoas responderam** · **% na área mais impactada** (com o nome da área) · **% das respostas que citam uma mina** | Sai o índice médio e o KPI de horas |
-| 2 | Áreas mais impactadas (barras horizontais) | Mantém |
-| 3 | **Horas × impacto**: barras com a média de horas para cada nota de 1 a 5, mostrando quantas pessoas deram cada nota | **Novo** |
-| 4 | Ranking de artistas: artista · menções · horas médias · impacto médio | Sem "horas totais" |
-| 5 | Mural de depoimentos (sem nome nem e-mail) | Mantém |
+| `id` | INT | Chave primária, auto incremento |
+| `nome` | VARCHAR(100) | Obrigatório |
+| `email` | VARCHAR(100) | Único e obrigatório |
+| `senha` | VARCHAR(255) | Obrigatório |
 
-- [ ] Remover do HTML e do JS: gráfico do top 10, radar, as duas roscas, impacto médio por área, KPI de índice e KPI de horas.
-- [ ] Texto de explicação sob o gráfico novo, para a banca: "Se as barras sobem, quem ouve mais sente mais impacto". Com poucas respostas, avisar na tela quantas pessoas estão por trás de cada barra.
-- [ ] Estados de carregando, erro e "ainda sem respostas" continuam.
+**`resposta`**
 
-### Minas nos dados
-- [ ] Cada card de "As minas do rap" ganha o selo "citada X vezes", com o número vindo da API.
-- [ ] Mina com 0 citações aparece como "ainda não citada".
-- [ ] Os nomes oficiais das minas entram no `<datalist>` do campo artista, para a pessoa escolher em vez de digitar.
+| Coluna | Tipo | Observação |
+|---|---|---|
+| `idResposta` | INT | Chave primária, auto incremento |
+| `fk_usuario` | INT | Chave estrangeira para `usuario.id` |
+| `area` | VARCHAR(40) | Área impactada |
+| `area_outra` | VARCHAR(40) | Preenchido quando a área é "Outra" |
+| `artista` | VARCHAR(80) | Artista que mais marcou |
+| `impacto` | TINYINT | Nota de 1 a 5 |
+| `horas` | DECIMAL(8,2) | Estimativa de horas por semana |
+| `depoimento` | VARCHAR(280) | Depoimento opcional |
+| `dtResposta` | DATETIME | Padrão `CURRENT_TIMESTAMP` |
 
----
+## Rotas da API
 
-## ETAPA 4 — Formulário e `index.html`
+### Usuários
 
-### Formulário final
-Área · artista · impacto (1 a 5) · horas · depoimento (até 280 caracteres).
+| Método | Rota | Descrição |
+|---|---|---|
+| POST | `/usuarios/cadastrar` | Cadastra um usuário |
+| POST | `/usuarios/autenticar` | Autentica e retorna os dados do usuário |
 
-- [ ] Remover os dois campos de sim/não e as duas notas antigas.
-- [ ] Área e impacto começam em "Selecione...".
-- [ ] Campo de horas: estimativa de horas **por semana** (decidido). Texto de apoio: "estimativa; confira os minutos da semana no seu app de música". Validação de 0 a 168.
-- [ ] Depois de enviar, a página volta para a seção de dados já atualizada.
+### Respostas
 
-### Ordem e menu
-Recomendação: **formulário antes dos dados**.
-- O objetivo do site é coletar respostas; quem chega pelo link de um colega precisa chegar rápido no formulário.
-- Depois de responder, a pessoa desce e vê o resultado, incluindo a própria resposta.
-- Ordem nova: início → sobre → minas → como funciona → áreas → **participar** → **dados**.
-- [ ] Mover a seção `#participar` para antes de `#dados`, renumerar os rótulos (04 e 05) e adicionar "Participar" no menu.
-- [ ] Na apresentação, o menu leva direto a "Dados".
+| Método | Rota | Descrição |
+|---|---|---|
+| POST | `/respostas/cadastrar` | Registra uma resposta da pesquisa |
+| GET | `/respostas/agregados` | KPIs, artistas e áreas agregadas |
+| GET | `/respostas/depoimentos` | Depoimentos recentes |
+| GET | `/respostas/ranking` | Ranking de artistas |
+| GET | `/respostas/areas-impacto` | Áreas com impacto médio |
+| GET | `/respostas/horas-impacto` | Média de horas por nota de impacto |
+| GET | `/respostas/minas` | Quantas vezes cada mina foi citada |
 
-### Textos para corrigir
-- [ ] Passo 2 de "Como funciona": tirar "sub-notas + índice"; trocar por algo como "diga o quanto o rap mudou essa área".
-- [ ] Passo 3: ajustar para os dados que realmente existirão.
-- [ ] Rodapé: tirar "Protótipo visual, não é a versão final".
-- [ ] Minas: trocar "Voz do rap nacional" por uma frase real e curta para cada uma, escrita por você.
-- [ ] Seção "Áreas de impacto": fica no site (decidido). A lista será ampliada e a mesma lista vale para a seção, para o campo "Área" do formulário e para o gráfico **(lista a confirmar, ver pendência 1)**.
-- [ ] Opção "Outra" no campo "Área": ao escolhê-la, aparece um campo para a pessoa escrever. No gráfico, tudo que for "Outra" aparece junto, em uma barra só.
+## Scripts
 
----
-
-## ETAPA 5 — Visual
-
-- [ ] CSS para o selo de citações nos cards das minas, para o gráfico de horas × impacto e para o ranking e o mural, no padrão preto/vermelho já usado.
-- [ ] Cores dos gráficos só da identidade (preto, vermelho, tons de papel).
-- [ ] Conferir em celular e em tela cheia.
-
----
-
-## ETAPA 6 — Conferência final
-
-- [ ] Comparar as colunas do banco com o que a dashboard mostra: nenhuma coluna sem uso (exceto `idResposta`).
-- [ ] Testar: cadastro → login → resposta → dashboard atualizada → mural → selo das minas.
-- [ ] Casos de borda: sem respostas, só uma resposta, depoimento com apóstrofo e com 280 caracteres, artista escrito de formas diferentes, API desligada.
-- [ ] Resumo final das alterações.
-
----
-
-## Pendência atual (19/11)
-
-### 1. Lista de áreas e campo "Outra"
-Proposta de lista ampliada (as 8 atuais + 6 novas):
-Senso crítico · Autoestima · Estudos · Motivação · Amizades · Visão de mundo · Escrita e linguagem · Identidade · **Família · Trabalho e carreira · Saúde mental · Cidadania e política · Cultura e história · Superação** · **Outra**.
-
-Por que não deixar só texto livre: se cada um escrever do seu jeito ("estudo", "Estudos", "escola"), o gráfico de áreas se espalha em várias barras de 1 pessoa. A lista fixa mantém o gráfico legível, e "Outra" dá liberdade sem perder a contagem.
-
-Para guardar o que a pessoa escreveu em "Outra", é preciso uma coluna nova, `area_outra` (VARCHAR(40), aceita nulo). Opções:
-- **Com coluna** (recomendo): o texto fica guardado e dá para listar na tela ou analisar depois. Mexe no banco, então depende da sua aprovação.
-- **Sem coluna**: "Outra" só conta como "Outra" e o texto escrito se perde.
-
----
-
-## Decididas em 19/11 (antigas pendências)
-
-### Campo de horas — decidido: opção A (estimativa por semana)
-O Spotify mostra os minutos da semana (de toda a música) e a faixa mais ouvida da semana. Ele **não** mostra o total por artista. Então a pergunta "horas ouvidas do artista" vira estimativa. Três caminhos:
-
-| Opção | Pergunta | Prós | Contras |
-|---|---|---|---|
-| **A (recomendo)** | "Quantas horas por semana você ouve esse artista? (estimativa)" | Dá para estimar olhando os minutos da semana no app; mantém o gráfico por média; banco igual | Continua sendo palpite |
-| B | "Quantas horas por semana você ouve música no total?" (número do app) | Número exato, vindo do Spotify | Mede música em geral, não rap; o cruzamento perde o sentido do tema |
-| C | Faixas de frequência (todo dia, algumas vezes por semana, raramente) | Fácil de responder | Não gera média; o gráfico mudaria para barras por faixa |
-
-Com a opção A, o limite do campo cai de 1000 para 168 horas (uma semana inteira). As respostas antigas eram de teste e serão apagadas.
-
-### Valores antigos — decidido: eram de teste, serão apagados
-As 6 respostas eram dados de teste. A tabela fica vazia e a nota única já nasce obrigatória.
-
-### Seção "Áreas de impacto" — decidido: fica no site, com a lista ampliada
-Ver a pendência 1 acima.
-
----
-
-## Para defender na banca
-
-| Tela | Disciplina |
+| Comando | Descrição |
 |---|---|
-| Cadastro/login e validações | Algoritmos, TI |
-| Formulário da pesquisa (pergunta única de impacto) | HTML/CSS/JS, Socioemocional |
-| Relacionamento usuário × resposta | Banco de Dados |
-| Média de horas por nota e porcentagens | Matemática |
-| Horas × impacto e minas nos dados | Pesquisa e Inovação |
-| Banco na VM Linux | Sistemas Operacionais |
+| `npm start` | Inicia o servidor com Node |
+| `npm run dev` | Inicia com Nodemon (auto-reload) |
+| `node scripts/setup_db.js` | Cria/valida as tabelas do banco |
+| `node scripts/test_api.js` | Testa cadastro e autenticação de usuário |
 
-Observação: com poucas respostas, o gráfico de horas × impacto fica fraco. Vale coletar respostas reais de colegas antes da apresentação; nada de dados fictícios.
+## Objetivos de Desenvolvimento Sustentável
+
+O projeto dialoga com os seguintes ODS da ONU:
+
+- **ODS 3 — Saúde e Bem-Estar:** autoestima, saúde mental e acolhimento por meio da música.
+- **ODS 4 — Educação de Qualidade:** senso crítico, escrita, linguagem e repertório cultural.
+- **ODS 5 — Igualdade de Gênero:** valorização e protagonismo das mulheres no rap nacional.
+- **ODS 10 — Redução das Desigualdades:** visibilidade de vivências periféricas e inclusão social.
+
+## Autor
+
+**Arnold Silva** — Ciência da Computação, 1º semestre · SPTech
+GitHub: [@arnoldsantos](https://github.com/arnoldsantos)
+
+## Licença
+
+Este projeto está sob a licença **MIT**. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
