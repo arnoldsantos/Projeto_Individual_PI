@@ -50,12 +50,12 @@
           <!-- <span class="fundo-gotico">Racionais</span> -->
           <!-- <span class="fundo-pincel">Sabotage</span> -->
 
-          
+
           <!-- <span class="fundo-pontos"></span> -->
           <!-- <span class="fundo-faixa">Rap é compromisso /// Rap é compromisso /// Rap é compromisso /// Rap é compromisso -->
-            <!-- /// Rap é compromisso</span> -->
+          <!-- /// Rap é compromisso</span> -->
 
-            
+
           <!-- <span class="fundo-ficha">
             <b class="fundo-ficha-titulo">Rap é compromisso</b>
             <i class="fundo-codigo"></i>
@@ -68,7 +68,7 @@
         <div class="hero-conteudo">
           <p class="etiqueta">Pesquisa · Projeto individual · SPTech</p>
           <img alt="Rap é compromisso, não é viagem" class="hero-logo" src="img/logo-branca.png" />
-          <h1 class="titulo hero-titulo">Como o rap 
+          <h1 class="titulo hero-titulo">Como o rap
             impacta a vida das pessoas</h1>
           <p class="hero-texto">Para muita gente, o rap é mais que trilha sonora: é escola, espelho e voz. Esta pesquisa
             pergunta como ele mudou a vida de quem ouve e transforma as respostas em dados.</p>
@@ -110,104 +110,106 @@
           <h2 class="titulo minas-titulo">As minas do rap</h2>
           <p class="minas-intro">O rap nacional tem voz feminina forte, e a pesquisa não existe sem elas. Ouça, conheça
             e cite nas respostas.</p>
-          <div class="minas-controles">
-            <p class="minas-dica">Deslize para o lado →</p>
-            <div class="minas-setas">
-              <button aria-label="Anterior" class="seta" onclick="rolarMinas(-1)" type="button">←</button>
-              <button aria-label="Próxima" class="seta" onclick="rolarMinas(1)" type="button">→</button>
-            </div>
-          </div>
         </div>
 
-        <!-- O trilho rola na horizontal (overflow-x + scroll-snap). Para trocar o texto de cada uma,
-       edite só o <p class="mina-texto"> (o texto completo fica em minas.html). O botão abre a busca do artista no Spotify. -->
-        <div aria-label="Minas do rap, deslize para ver todas" class="minas-trilho" id="minas-trilho" tabindex="0">
-          <article class="mina">
-            <div class="mina-foto">
-              <a href="minas.html#duquesa"><img alt="Foto de Duquesa" loading="lazy" src="img/duquesa.jpg" /></a>
-              <span class="mina-numero titulo">01</span>
-            </div>
-            <div class="mina-info">
-              <h3 class="titulo mina-nome"><a href="minas.html#duquesa">Duquesa</a></h3>
-              <p class="mina-texto">A ambição sem pedir desculpas</p>
-              <a class="mina-saiba" href="minas.html#duquesa">Ler mais →</a>
-              <a class="mina-spotify" href="https://open.spotify.com/search/Duquesa" rel="noopener"
-                target="_blank">Ouvir no Spotify</a>
-            </div>
-          </article>
+        <!-- palco: segura o trilho e as duas setas (uma de cada lado) -->
+        <div class="minas-palco">
+          <button aria-label="Anterior" class="seta seta-lado seta-esq" onclick="rolarMinas(-1)"
+            type="button">←</button>
+          <button aria-label="Próxima" class="seta seta-lado seta-dir" onclick="rolarMinas(1)" type="button">→</button>
 
-          <article class="mina">
-            <div class="mina-foto">
-              <a href="minas.html#ebony"><img alt="Foto de Ebony" loading="lazy" src="img/ebony.jpg" /></a>
-              <span class="mina-numero titulo">02</span>
-            </div>
-            <div class="mina-info">
-              <h3 class="titulo mina-nome"><a href="minas.html#ebony">Ebony</a></h3>
-              <p class="mina-texto">A caneta ácida e a estética experimental</p>
-              <a class="mina-saiba" href="minas.html#ebony">Ler mais →</a>
-              <a class="mina-spotify" href="https://open.spotify.com/search/Ebony" rel="noopener" target="_blank">Ouvir
-                no Spotify</a>
-            </div>
-          </article>
+          <!-- O trilho rola na horizontal (overflow-x + scroll-snap). O JavaScript copia os cards para os dois
+         lados, e por isso a rotação nunca acaba. Para trocar o texto de cada uma, edite só o <p class="mina-texto">. -->
+          <div aria-label="Minas do rap, deslize para ver todas" class="minas-trilho" id="minas-trilho"
+            onscroll="vigiarMinas()" tabindex="0">
+            <article class="mina">
+              <div class="mina-foto">
+                <a href="minas.html#duquesa"><img alt="Foto de Duquesa" loading="lazy" src="img/duquesa.jpg" /></a>
+                <span class="mina-numero titulo">01</span>
+              </div>
+              <div class="mina-info">
+                <h3 class="titulo mina-nome"><a href="minas.html#duquesa">Duquesa</a></h3>
+                <p class="mina-texto">A ambição sem pedir desculpas</p>
+                <a class="mina-saiba" href="minas.html#duquesa">Ler mais →</a>
+                <a class="mina-spotify" href="https://open.spotify.com/search/Duquesa" rel="noopener"
+                  target="_blank">Ouvir no Spotify</a>
+              </div>
+            </article>
 
-          <article class="mina">
-            <div class="mina-foto">
-              <a href="minas.html#slipmami"><img alt="Foto de Slipmami" loading="lazy" src="img/slipmami.jpg" /></a>
-              <span class="mina-numero titulo">03</span>
-            </div>
-            <div class="mina-info">
-              <h3 class="titulo mina-nome"><a href="minas.html#slipmami">Slipmami</a></h3>
-              <p class="mina-texto">O caos criativo e o deboche radical</p>
-              <a class="mina-saiba" href="minas.html#slipmami">Ler mais →</a>
-              <a class="mina-spotify" href="https://open.spotify.com/search/Slipmami" rel="noopener"
-                target="_blank">Ouvir no Spotify</a>
-            </div>
-          </article>
+            <article class="mina">
+              <div class="mina-foto">
+                <a href="minas.html#ebony"><img alt="Foto de Ebony" loading="lazy" src="img/ebony.jpg" /></a>
+                <span class="mina-numero titulo">02</span>
+              </div>
+              <div class="mina-info">
+                <h3 class="titulo mina-nome"><a href="minas.html#ebony">Ebony</a></h3>
+                <p class="mina-texto">A caneta ácida e a estética experimental</p>
+                <a class="mina-saiba" href="minas.html#ebony">Ler mais →</a>
+                <a class="mina-spotify" href="https://open.spotify.com/search/Ebony" rel="noopener"
+                  target="_blank">Ouvir
+                  no Spotify</a>
+              </div>
+            </article>
 
-          <article class="mina">
-            <div class="mina-foto">
-              <a href="minas.html#tasha-e-tracie"><img alt="Foto de Tasha e Tracie" loading="lazy"
-                  src="img/tasha-e-tracie.jpg" /></a>
-              <span class="mina-numero titulo">04</span>
-            </div>
-            <div class="mina-info">
-              <h3 class="titulo mina-nome"><a href="minas.html#tasha-e-tracie">Tasha &amp; Tracie</a></h3>
-              <p class="mina-texto">Moda, quilombo urbano e autoestima periférica</p>
-              <a class="mina-saiba" href="minas.html#tasha-e-tracie">Ler mais →</a>
-              <a class="mina-spotify" href="https://open.spotify.com/search/Tasha%20e%20Tracie" rel="noopener"
-                target="_blank">Ouvir no Spotify</a>
-            </div>
-          </article>
+            <article class="mina">
+              <div class="mina-foto">
+                <a href="minas.html#slipmami"><img alt="Foto de Slipmami" loading="lazy" src="img/slipmami.jpg" /></a>
+                <span class="mina-numero titulo">03</span>
+              </div>
+              <div class="mina-info">
+                <h3 class="titulo mina-nome"><a href="minas.html#slipmami">Slipmami</a></h3>
+                <p class="mina-texto">O caos criativo e o deboche radical</p>
+                <a class="mina-saiba" href="minas.html#slipmami">Ler mais →</a>
+                <a class="mina-spotify" href="https://open.spotify.com/search/Slipmami" rel="noopener"
+                  target="_blank">Ouvir no Spotify</a>
+              </div>
+            </article>
 
-          <article class="mina">
-            <div class="mina-foto">
-              <a href="minas.html#julia-costa"><img alt="Foto de Julia Costa" loading="lazy"
-                  src="img/julia-costa.jpg" /></a>
-              <span class="mina-numero titulo">05</span>
-            </div>
-            <div class="mina-info">
-              <h3 class="titulo mina-nome"><a href="minas.html#julia-costa">Julia Costa</a></h3>
-              <p class="mina-texto">A força lírica e o orgulho da mulher preta</p>
-              <a class="mina-saiba" href="minas.html#julia-costa">Ler mais →</a>
-              <a class="mina-spotify" href="https://open.spotify.com/search/Julia%20Costa" rel="noopener"
-                target="_blank">Ouvir no Spotify</a>
-            </div>
-          </article>
+            <article class="mina">
+              <div class="mina-foto">
+                <a href="minas.html#tasha-e-tracie"><img alt="Foto de Tasha e Tracie" loading="lazy"
+                    src="img/tasha-e-tracie.jpg" /></a>
+                <span class="mina-numero titulo">04</span>
+              </div>
+              <div class="mina-info">
+                <h3 class="titulo mina-nome"><a href="minas.html#tasha-e-tracie">Tasha &amp; Tracie</a></h3>
+                <p class="mina-texto">Moda, quilombo urbano e autoestima periférica</p>
+                <a class="mina-saiba" href="minas.html#tasha-e-tracie">Ler mais →</a>
+                <a class="mina-spotify" href="https://open.spotify.com/search/Tasha%20e%20Tracie" rel="noopener"
+                  target="_blank">Ouvir no Spotify</a>
+              </div>
+            </article>
 
-          <article class="mina">
-            <div class="mina-foto">
-              <a href="minas.html#nanda-tsunami"><img alt="Foto de Nanda Tsunami" loading="lazy"
-                  src="img/nanda-tsunami.jpg" /></a>
-              <span class="mina-numero titulo">06</span>
-            </div>
-            <div class="mina-info">
-              <h3 class="titulo mina-nome"><a href="minas.html#nanda-tsunami">Nanda Tsunami</a></h3>
-              <p class="mina-texto">A nova onda entre o trap e o funk paulista</p>
-              <a class="mina-saiba" href="minas.html#nanda-tsunami">Ler mais →</a>
-              <a class="mina-spotify" href="https://open.spotify.com/search/Nanda%20Tsunami" rel="noopener"
-                target="_blank">Ouvir no Spotify</a>
-            </div>
-          </article>
+            <article class="mina">
+              <div class="mina-foto">
+                <a href="minas.html#julia-costa"><img alt="Foto de Julia Costa" loading="lazy"
+                    src="img/julia-costa.jpg" /></a>
+                <span class="mina-numero titulo">05</span>
+              </div>
+              <div class="mina-info">
+                <h3 class="titulo mina-nome"><a href="minas.html#julia-costa">Julia Costa</a></h3>
+                <p class="mina-texto">A força lírica e o orgulho da mulher preta</p>
+                <a class="mina-saiba" href="minas.html#julia-costa">Ler mais →</a>
+                <a class="mina-spotify" href="https://open.spotify.com/search/Julia%20Costa" rel="noopener"
+                  target="_blank">Ouvir no Spotify</a>
+              </div>
+            </article>
+
+            <article class="mina">
+              <div class="mina-foto">
+                <a href="minas.html#nanda-tsunami"><img alt="Foto de Nanda Tsunami" loading="lazy"
+                    src="img/nanda-tsunami.jpg" /></a>
+                <span class="mina-numero titulo">06</span>
+              </div>
+              <div class="mina-info">
+                <h3 class="titulo mina-nome"><a href="minas.html#nanda-tsunami">Nanda Tsunami</a></h3>
+                <p class="mina-texto">A nova onda entre o trap e o funk paulista</p>
+                <a class="mina-saiba" href="minas.html#nanda-tsunami">Ler mais →</a>
+                <a class="mina-spotify" href="https://open.spotify.com/search/Nanda%20Tsunami" rel="noopener"
+                  target="_blank">Ouvir no Spotify</a>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -433,44 +435,44 @@
 
     <footer class="rodape">
       <div class="rodape-miolo">
-                <div class="rodape-ods" aria-label="Referências aos Objetivos de Desenvolvimento Sustentável da ONU">
-            <p class="rodape-ods-titulo">Referências · Objetivos de Desenvolvimento Sustentável (ODS — ONU)</p>
-            <ul class="rodape-ods-lista">
-              <li class="ods-card">
-                <span class="ods-num titulo">03</span>
-                <div class="ods-texto">
-                  <strong class="ods-nome">Saúde e Bem-Estar</strong>
-                  <span>autoestima, saúde mental, regulação emocional e acolhimento por meio da música.</span>
-                </div>
-              </li>
-              <li class="ods-card">
-                <span class="ods-num titulo">04</span>
-                <div class="ods-texto">
-                  <strong class="ods-nome">Educação de Qualidade</strong>
-                  <span>senso crítico, escrita, linguagem, repertório cultural e estímulo aos estudos.</span>
-                </div>
-              </li>
-              <li class="ods-card">
-                <span class="ods-num titulo">05</span>
-                <div class="ods-texto">
-                  <strong class="ods-nome">Igualdade de Gênero</strong>
-                  <span>valorização e protagonismo das mulheres no rap nacional e fortalecimento identitário.</span>
-                </div>
-              </li>
-              <li class="ods-card">
-                <span class="ods-num titulo">10</span>
-                <div class="ods-texto">
-                  <strong class="ods-nome">Redução das Desigualdades</strong>
-                  <span>visibilidade de vivências periféricas, pertencimento e inclusão social.</span>
-                </div>
-              </li>
-            </ul>
-          </div>
+        <div class="rodape-ods" aria-label="Referências aos Objetivos de Desenvolvimento Sustentável da ONU">
+          <p class="rodape-ods-titulo">Referências · Objetivos de Desenvolvimento Sustentável (ODS — ONU)</p>
+          <ul class="rodape-ods-lista">
+            <li class="ods-card">
+              <span class="ods-num titulo">03</span>
+              <div class="ods-texto">
+                <strong class="ods-nome">Saúde e Bem-Estar</strong>
+                <span>autoestima, saúde mental, regulação emocional e acolhimento por meio da música.</span>
+              </div>
+            </li>
+            <li class="ods-card">
+              <span class="ods-num titulo">04</span>
+              <div class="ods-texto">
+                <strong class="ods-nome">Educação de Qualidade</strong>
+                <span>senso crítico, escrita, linguagem, repertório cultural e estímulo aos estudos.</span>
+              </div>
+            </li>
+            <li class="ods-card">
+              <span class="ods-num titulo">05</span>
+              <div class="ods-texto">
+                <strong class="ods-nome">Igualdade de Gênero</strong>
+                <span>valorização e protagonismo das mulheres no rap nacional e fortalecimento identitário.</span>
+              </div>
+            </li>
+            <li class="ods-card">
+              <span class="ods-num titulo">10</span>
+              <div class="ods-texto">
+                <strong class="ods-nome">Redução das Desigualdades</strong>
+                <span>visibilidade de vivências periféricas, pertencimento e inclusão social.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
         <div class="rodape-esq">
           <p class="rodape-marca"><img alt="" class="marca-logo" src="img/logo-branca.png" /><span
               class="titulo marca-nome">Rap é Compromisso</span></p>
           <p class="rodape-texto">Projeto individual de Arnold Silva · Ciência da Computação · SPTech</p>
-  
+
         </div>
         <ul class="tecnologias">
           <li class="tec">HTML</li>
@@ -486,13 +488,83 @@
   </div>
 
   <script>
-    // Carrossel das minas: os botões ← e → rolam o trilho na horizontal.
-    // direcao = -1 (volta) ou 1 (avança). Evento direto no HTML (onclick), igual ao que vimos em aula.
+    // ---------- Carrossel infinito das minas ----------
+    // Ideia: o trilho fica com 3 "conjuntos" de cards: [cópias] [originais] [cópias].
+    // A gente começa olhando o conjunto do MEIO. Quando a pessoa chega perto de uma
+    // ponta, o trilho "pula" para o conjunto do meio de novo. Como os conjuntos são
+    // idênticos, o pulo não aparece na tela e a rotação parece não ter fim.
+
+    var tempoMinas; // guarda o temporizador do vigiarMinas
+
+    // Faz uma cópia de um card para o "fundo falso" do carrossel
+    function criarCopiaMina(card) {
+      var copia = card.cloneNode(true);
+      var links = copia.getElementsByTagName("a");
+      var i;
+
+      copia.setAttribute("aria-hidden", "true"); // leitor de tela ignora as cópias
+      for (i = 0; i < links.length; i++) {
+        links[i].setAttribute("tabindex", "-1"); // teclado também (Tab) não para nas cópias
+      }
+      return copia;
+    }
+
+    // Largura de um conjunto de cards (do 1º card de um conjunto ao 1º do próximo)
+    function larguraConjuntoMinas() {
+      var cards = document.getElementById("minas-trilho").children;
+      var total = cards.length / 3;
+      return cards[total].offsetLeft - cards[0].offsetLeft;
+    }
+
+    // Roda uma vez, quando a página abre: cria as cópias e começa no conjunto do meio
+    function iniciarMinas() {
+      var trilho = document.getElementById("minas-trilho");
+      var total = trilho.children.length; // 6 cards originais
+      var lista = [];
+      var i;
+
+      for (i = 0; i < total; i++) {
+        lista.push(trilho.children[i]);
+      }
+
+      // cópias DEPOIS dos originais
+      for (i = 0; i < total; i++) {
+        trilho.appendChild(criarCopiaMina(lista[i]));
+      }
+      // cópias ANTES dos originais (de trás para frente, para manter a ordem)
+      for (i = total - 1; i >= 0; i--) {
+        trilho.insertBefore(criarCopiaMina(lista[i]), trilho.firstChild);
+      }
+
+      trilho.scrollLeft = larguraConjuntoMinas(); // vai para o conjunto do meio
+    }
+
+    // Botões ← e →: direcao = -1 (volta) ou 1 (avança). Move um card por clique.
     function rolarMinas(direcao) {
       var trilho = document.getElementById("minas-trilho");
-      var passo = 340; // largura aproximada de um card + espaço
+      var passo = trilho.children[1].offsetLeft - trilho.children[0].offsetLeft; // card + espaço
       trilho.scrollBy({ left: direcao * passo, behavior: "smooth" });
     }
+
+    // Chamada a cada rolagem do trilho (onscroll). Espera a rolagem parar para corrigir.
+    function vigiarMinas() {
+      clearTimeout(tempoMinas);
+      tempoMinas = setTimeout(corrigirMinas, 150);
+    }
+
+    // Se parou perto de uma ponta, pula para o conjunto do meio (sem a pessoa perceber)
+    function corrigirMinas() {
+      var trilho = document.getElementById("minas-trilho");
+      var largura = larguraConjuntoMinas();
+
+      if (trilho.scrollLeft < largura * 0.5) {
+        trilho.scrollLeft = trilho.scrollLeft + largura;
+      } else if (trilho.scrollLeft > largura * 1.5) {
+        trilho.scrollLeft = trilho.scrollLeft - largura;
+      }
+    }
+
+    iniciarMinas(); // este script fica no final do body, então os cards já existem
   </script>
 
 </body>
